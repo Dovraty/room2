@@ -373,6 +373,88 @@ body{background:var(--page)}
 .app-icon{background:var(--face);box-shadow:var(--out)}
 .app-icon svg{color:var(--glow)}
 
+
+/* ================= Revision 4: lavender + indigo soft UI. Dark stage above, light gallery below ================= */
+:root{
+  color-scheme: light;
+  --base:#E4E4F1; --base-hi:#F3F3FA; --base-lo:#D3D3E7;
+  --sh-hi:rgba(255,255,255,.95); --sh-lo:rgba(120,120,178,.42);
+  --out:-6px -6px 14px var(--sh-hi),8px 8px 18px var(--sh-lo);
+  --out-sm:-3px -3px 8px var(--sh-hi),4px 4px 10px var(--sh-lo);
+  --in:inset 4px 4px 9px var(--sh-lo),inset -4px -4px 9px var(--sh-hi);
+  --in-sm:inset 2px 2px 5px var(--sh-lo),inset -2px -2px 5px var(--sh-hi);
+  --face:linear-gradient(145deg,var(--base-hi),var(--base-lo));
+  --cream:#24234A; --cream-2:rgba(36,35,74,.72); --cream-3:rgba(36,35,74,.52);
+  --line:rgba(36,35,74,.09); --line-2:rgba(36,35,74,.16);
+  --glow:#5551E0; --live:#EE3F78; --livec:#C8245A; --zone-glow:rgba(255,255,255,.7);
+  --coral:#C4553E; --aqua:#25877B; --sky:#4565C8; --orchid:#9247A0; --lime:#667220; --tangerine:#A9631A;
+  --page:#DEDEEE; --panel:var(--base); --panel-line:rgba(36,35,74,.08);
+  --indigo-1:#3A3977; --indigo-2:#1D1C42;
+}
+.dark-zone{
+  --base:#26254F; --base-hi:#32315F; --base-lo:#1C1B3D;
+  --sh-hi:rgba(160,158,255,.10); --sh-lo:rgba(4,4,18,.55);
+  --out:-6px -6px 14px var(--sh-hi),8px 8px 18px var(--sh-lo);
+  --out-sm:-3px -3px 8px var(--sh-hi),4px 4px 10px var(--sh-lo);
+  --in:inset 4px 4px 9px var(--sh-lo),inset -4px -4px 9px var(--sh-hi);
+  --in-sm:inset 2px 2px 5px var(--sh-lo),inset -2px -2px 5px var(--sh-hi);
+  --face:linear-gradient(145deg,var(--base-hi),var(--base-lo));
+  --cream:#F3F2FF; --cream-2:rgba(243,242,255,.74); --cream-3:rgba(243,242,255,.52);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --glow:#B4B2FF; --livec:#FF8DB0; --zone-glow:rgba(140,136,255,.26);
+  --coral:#FFA08C; --aqua:#80E2D4; --sky:#AABEFF; --orchid:#E6A9F0; --lime:#D4E68C; --tangerine:#FFC47E;
+  color:var(--cream);
+}
+body{background:var(--page);color:var(--cream)}
+.grain{display:none}
+.sky,.dusk{background:radial-gradient(90% 34% at 50% -6%,var(--zone-glow),transparent 70%),var(--base)}
+.device{background:linear-gradient(145deg,#F6F6FC,#D6D6EA);box-shadow:-16px -16px 34px rgba(255,255,255,.9),20px 22px 44px rgba(110,110,170,.42)}
+.screen-host{background:var(--base)}
+.status{color:#fff;transition:color .3s}
+#host[data-top="light"] .status{color:#24234A}
+.home-ind{background:rgba(36,35,74,.55)}
+.welcome-copy{text-shadow:none}
+.wave-bg{position:absolute;left:0;right:0;top:0;pointer-events:none;filter:drop-shadow(0 18px 22px rgba(58,57,119,.32))}
+.wave-bg svg{display:block;width:100%}
+/* primary = indigo pill, secondary = raised lavender */
+.pill.light,.cta{background:linear-gradient(145deg,var(--indigo-1),var(--indigo-2));color:#F3F2FF;box-shadow:-5px -5px 12px var(--sh-hi),8px 10px 20px rgba(40,38,110,.38),inset 0 1px 0 rgba(255,255,255,.14)}
+.dark-zone .pill.light{background:linear-gradient(145deg,#F2F2FB,#CFCFE6);color:#2A2958;box-shadow:var(--out-sm)}
+.pill.light:active,.cta:active{box-shadow:inset 4px 4px 10px rgba(8,6,30,.55),inset -3px -3px 8px rgba(120,118,220,.25)}
+.live-pill{color:var(--livec)}
+.like[aria-pressed="true"]{color:var(--live)}
+.opt.lead .bar{background:linear-gradient(90deg,rgba(85,81,224,.26),rgba(85,81,224,.1))}
+.switch[aria-checked="true"]::after{background:linear-gradient(145deg,#8E8BFF,#5551E0)}
+.scrim{background:rgba(40,38,96,.32)}
+.tabbar .badge{background:var(--live)}
+.orb{color:var(--indigo-1)}
+.orb .prog{background:conic-gradient(var(--glow) calc(var(--p,0)*1turn),transparent 0)}
+.film span{font-family:var(--sans);font-weight:600;font-size:34cqw;letter-spacing:.02em}
+/* tab bar with a notch and a raised centre button */
+.tabbar{left:14px;right:14px;bottom:18px;transform:none;height:66px;padding:0;display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;background:none!important;box-shadow:none!important;border-radius:28px;filter:drop-shadow(-5px -5px 9px rgba(255,255,255,.9)) drop-shadow(8px 10px 14px rgba(110,110,170,.38))}
+.tabbar::before{content:"";position:absolute;inset:0;border-radius:28px;background:linear-gradient(145deg,#F3F3FA,#D9D9EB);-webkit-mask:radial-gradient(circle 45px at 50% -4px,transparent 97%,#000 100%);mask:radial-gradient(circle 45px at 50% -4px,transparent 97%,#000 100%)}
+.tabbar button{position:relative;height:66px;padding:0;flex-direction:column;justify-content:center;gap:4px;font-size:11px;background:none!important;box-shadow:none!important;color:var(--cream-3)}
+.tabbar button[aria-selected="true"]{color:var(--glow)}
+.tabbar button[aria-selected="true"]::after{content:"";position:absolute;bottom:7px;width:4px;height:4px;border-radius:50%;background:var(--glow)}
+.tabbar .badge{position:absolute;top:10px;left:calc(50% + 6px)}
+.tabbar .fab{width:70px;height:70px;border-radius:50%;justify-self:center;transform:translateY(-30px);display:grid;place-items:center;color:#F3F2FF;background:radial-gradient(circle at 35% 25%,rgba(180,178,255,.35),transparent 45%),linear-gradient(145deg,var(--indigo-1),var(--indigo-2))!important;box-shadow:0 12px 26px rgba(40,38,110,.45),inset 0 1px 0 rgba(255,255,255,.2)!important}
+.tabbar .fab svg{width:34px;height:34px}
+.tabbar .fab:active{transform:translateY(-30px) scale(.95)}
+/* glossy category tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.tile{display:grid;justify-items:center;gap:7px;text-align:center}
+.tile .sq{width:84px;height:84px;border-radius:26px;background:var(--face);box-shadow:var(--out);display:grid;place-items:center;transition:box-shadow .2s}
+.tile:active .sq{box-shadow:var(--in)}
+.tile .sq svg{width:46px;height:46px;filter:drop-shadow(0 6px 8px rgba(70,60,170,.28))}
+.tile b{font-size:14px;font-weight:600;color:var(--cream)}
+.tile small{font-size:11px;color:var(--cream-3);margin-top:-5px}
+.card.dark-zone{background:radial-gradient(80% 60% at 20% 0%,rgba(150,146,255,.18),transparent 60%),linear-gradient(150deg,#33326A,#1C1B3E)!important;box-shadow:-6px -6px 14px rgba(255,255,255,.9),10px 14px 26px rgba(40,38,110,.42)}
+.heat{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:12px 0 4px;overflow:hidden}
+.heat i{display:block;height:100%;width:78%;border-radius:3px;background:linear-gradient(90deg,#6F6CF5,#B4B2FF);box-shadow:0 0 12px rgba(150,146,255,.8)}
+.typepair,.howto,.swatches,.logo-tiles div,.app-icon{background:var(--face)}
+.app-icon{background:linear-gradient(145deg,var(--indigo-1),var(--indigo-2));color:#F3F2FF}
+.app-icon svg{color:#F3F2FF}
+.notes p{color:var(--cream-2)}
+
 @media (max-width:900px){
   .studio{grid-template-columns:1fr;gap:28px;padding-block:20px}
   .notes,.device-wrap{position:static}
@@ -390,14 +472,14 @@ body{background:var(--page)}
 
 <div class="studio">
   <aside class="notes" data-comment-target>
-    <div class="kicker">PeepChat · direction 02 · revision 3 · soft UI</div>
-    <h1>Golden <em>hour</em></h1>
-    <p>Neumorphic: every surface is cut from one warm plum material. Things you can press are raised by a soft highlight and shadow; fields, toggles and selected states are pressed into it. Bronze marks what matters. Everything on this page is clickable.</p>
+    <div class="kicker">PeepChat · revision 4 · lavender soft UI</div>
+    <h1>Stage <em>&amp; gallery</em></h1>
+    <p>The conversation gets a deep indigo stage; everything around it sits on a light lavender gallery, divided by a soft S-curve. Raised surfaces are tappable, pressed-in ones are selected, and glossy colour is saved for icons. Everything on this page is clickable.</p>
     <div>
       <div class="swatches" aria-label="Palette from sky to night">
-        <span style="background:#36202C"></span><span style="background:#2B1722"></span><span style="background:#22121B"></span><span style="background:#E2B583"></span><span style="background:#E5484D"></span><span style="background:var(--cream)"></span>
+        <span style="background:#F3F3FA"></span><span style="background:#E4E4F1"></span><span style="background:#3A3977"></span><span style="background:#1C1B3E"></span><span style="background:#5551E0"></span><span style="background:linear-gradient(90deg,#FF5FA2,#8A5CFF)"></span>
       </div>
-      <div class="legend"><span>Highlight</span><span>Plum base</span><span>Shadow</span><span>Bronze</span><span>Live</span><span>Bone</span></div>
+      <div class="legend"><span>Highlight</span><span>Lavender</span><span>Indigo</span><span>Night</span><span>Accent</span><span>Gloss</span></div>
     </div>
     <div>
       <div class="kicker" style="margin-bottom:10px">Logo</div>
@@ -408,15 +490,15 @@ body{background:var(--page)}
           <div style="background:var(--base);box-shadow:var(--in)"><span class="logo" role="img" aria-label="PeepChat"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span class="wm">PEEPCHAT</span></span></div>
         </div>
       </div>
-      <p class="tiny" style="margin-top:8px">Two speech bubbles, one for each chatter, interlock. Where they overlap, a bronze lens forms: the peephole into their conversation, with you as the point at its centre. The wordmark is set in spaced capitals.</p>
+      <p class="tiny" style="margin-top:8px">Two speech bubbles, one for each chatter, interlock. Where they overlap, a glowing lens forms: the peephole into their conversation, with you as the point at its centre. The wordmark is set in spaced capitals.</p>
     </div>
     <div class="typepair"><b>front row</b><i>to the chat</i><small>Instrument Serif italic<br>Inter Tight</small></div>
     <ul class="changes">
-      <li><b>Material</b>One plum surface with a faint bronze glow from above. Raised = tappable. Pressed in = a field, a toggle, or the thing you selected.</li>
-      <li><b>Messages</b>The welcome screen drifts with overheard chat lines on raised message cards. Drag one, or tap it to see which chat it’s from.</li><li><b>People</b>Serif monograms on muted tones, with a thin red ring when someone is live.</li>
-      <li><b>Type</b><span>A clean sans with a serif italic word for warmth (“Good evening, <i>Alex</i>”).</span></li>
-      <li><b>Buttons</b>Raised pills; the main action carries bronze text. They sink into the surface when pressed.</li>
-      <li><b>Moments</b>Hold the peephole button to listen in to a live chat.</li>
+      <li><b>Structure</b><span>A dark indigo stage on top, a light lavender gallery below, divided by an S-curve. On the live screen the whole stage is dark and the Gallery sheet is light.</span></li>
+      <li><b>Material</b><span>Soft UI in two shades: raised means you can tap it, pressed in means a field or the thing you selected.</span></li>
+      <li><b>Buttons</b><span>Main actions are indigo pills; second actions are raised lavender. The centre button rises out of a notch in the tab bar and drops you into the hottest live chat.</span></li>
+      <li><b>Icons</b><span>Glossy, colourful icons in raised squircle tiles, used only for categories so they stay special.</span></li>
+      <li><b>Messages</b><span>Live chat lines drift on the dark stage of the welcome screen. Drag one, or tap it to see which chat it’s from.</span></li>
     </ul>
     <div>
       <div class="kicker" style="margin-bottom:10px">Jump to</div>
@@ -438,11 +520,13 @@ body{background:var(--page)}
 
         <!-- WELCOME -->
         <section class="screen active" id="s-welcome" aria-label="Welcome">
-          <div class="sky"></div><div class="grain"></div>
+          <div class="sky"></div><div class="wave-bg" id="welWave"></div>
+          <div class="dark-zone" style="position:absolute;inset:0">
           <div id="field" style="position:absolute;inset:0"></div>
           <div class="welcome-copy">
             <div style="margin-bottom:26px"><span class="logo lg" role="img" aria-label="PeepChat"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span class="wm">PEEPCHAT</span></span></div><h2 class="display" style="font-size:44px">The conversation<br><em>is the show.</em></h2>
-            <p>Live texts and voice notes between the people you follow. Read along in real time. Never interrupt.</p>
+            <p>Read along in real time. Never interrupt.</p>
+          </div>
           </div>
           <button class="orb" id="orb" style="top:calc(100% - 334px)" aria-label="Hold to listen in to a live chat"><div class="prog"></div><svg viewBox="0 0 100 100"><use href="#mark"/></svg></button>
           <div class="orb-hint" id="orbHint" style="top:calc(100% - 240px)">Hold to listen in</div>
@@ -502,6 +586,8 @@ body{background:var(--page)}
         <section class="screen" id="s-discover" aria-label="Discover">
           <div class="dusk"></div><div class="grain"></div>
           <div class="scroll" id="discoverScroll">
+            <div class="wave-bg" id="discWave"></div>
+            <div class="dark-zone" id="discDark" style="position:relative">
             <div class="topbar">
               <span class="logo" role="img" aria-label="PeepChat"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span class="wm">PEEPCHAT</span></span>
               <div style="flex:1"></div>
@@ -511,6 +597,9 @@ body{background:var(--page)}
             <h2 class="display" style="font-size:46px;margin:26px 0 8px"><span class="h-sans" style="font-family:var(--sans);font-size:36px">Good evening,</span><br><em id="hiName">Alex</em></h2>
             <div class="row" style="display:flex;align-items:center;gap:8px"><span class="live-pill"><i></i>3 live</span><span class="peeping"><b id="totalPeep">82.6K</b> peeping right now</span></div>
             <div class="rail" id="liveRail" style="margin-top:18px"></div>
+            </div>
+            <div class="section-h" style="margin-top:44px"><h4 class="display">Browse</h4></div>
+            <div class="tiles" id="tiles"></div>
             <div class="section-h"><h4 class="display">Live <em>now</em></h4></div>
             <div id="heroCards"></div>
             <div class="section-h"><h4 class="display">Coming <em>up</em></h4></div>
@@ -522,7 +611,7 @@ body{background:var(--page)}
 
         <!-- LIVE -->
         <section class="screen" id="s-live" aria-label="Live chat">
-          <div class="stage" id="stage">
+          <div class="stage dark-zone" id="stage">
             <div class="dusk"></div><div class="grain"></div>
             <div class="live-head">
               <div class="row1">
@@ -579,9 +668,9 @@ body{background:var(--page)}
         </section>
 
         <nav class="tabbar" id="tabbar" hidden aria-label="Main">
-          <button data-tab="discover" aria-selected="true"><svg viewBox="0 0 100 100"><use href="#mark"/></svg>Discover</button>
+          <button data-tab="discover" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V19a1 1 0 01-1 1h-4.5v-5.5h-5V20H5a1 1 0 01-1-1z"/></svg>Discover</button>
+          <button class="fab" id="fab" aria-label="Listen in to the hottest live chat"><svg viewBox="0 0 100 100"><use href="#mark"/></svg></button>
           <button data-tab="following" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1112 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 004 0"/></svg>Following<span class="badge">3</span></button>
-          <button data-tab="me" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5"/></svg>You</button>
         </nav>
       </div>
     </div>
@@ -590,7 +679,7 @@ body{background:var(--page)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="lensG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D2A8"/><stop offset=".55" stop-color="#C98F5E"/><stop offset="1" stop-color="#7A4636"/></linearGradient>
+    <linearGradient id="lensG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9C7FF"/><stop offset=".5" stop-color="#7C72F2"/><stop offset="1" stop-color="#C058D2"/></linearGradient>
     <radialGradient id="lensG" cx="46%" cy="40%" r="60%"><stop offset="0" stop-color="#E2B583" stop-opacity=".95"/><stop offset=".55" stop-color="#E2B583" stop-opacity=".3"/><stop offset="1" stop-color="#E2B583" stop-opacity="0"/></radialGradient>
     <symbol id="mark" viewBox="0 0 100 100"><path d="M50 26 A26 26 0 0 1 50 74 A26 26 0 0 1 50 26 Z" fill="url(#lensG2)"/><circle cx="40" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="60" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M22.4 67.6 C 20.5 74, 16.5 79, 11 82.5 C 18.5 82.5, 25 79.5, 29.2 73.8 Z" fill="currentColor"/><path d="M77.6 32.4 C 79.5 26, 83.5 21, 89 17.5 C 81.5 17.5, 75 20.5, 70.8 26.2 Z" fill="currentColor"/><circle cx="50" cy="50" r="4.2" fill="#FBF1E7"/></symbol>
   </defs>
@@ -678,6 +767,7 @@ body{background:var(--page)}
     to.classList.add('active', opts.iris && !reduce ? 'iris' : 'enter');
     if (opts.iris) { to.style.setProperty('--ox', opts.ox || '50%'); to.style.setProperty('--oy', opts.oy || '60%'); }
     S.cur = name;
+    $('#host').dataset.top = ['following', 'me'].includes(name) ? 'light' : 'dark';
     document.querySelectorAll('.screen').forEach(x => { x.scrollTop = 0; });
     $('#tabbar').hidden = !TABS.includes(name);
     $$('#tabbar [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
@@ -701,6 +791,18 @@ body{background:var(--page)}
     else if (k === 'gallery') { go('live', { force: true }); setSheet(1); setGTab('poll'); }
     else { closeSheets(); go(k, { force: true }); }
   });
+
+  // ---------- S-curve stage ----------
+  let wid = 0;
+  function waveSVG(W, b) {
+    const H = b + 70, g = 'wg' + (++wid), gl = 'wgl' + wid;
+    return `<svg viewBox="0 0 ${W} ${H}" height="${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3A3977"/><stop offset="1" stop-color="#1C1B3E"/></linearGradient><radialGradient id="${gl}" cx="22%" cy="0%" r="70%"><stop offset="0" stop-color="#8E8AFF" stop-opacity=".35"/><stop offset="1" stop-color="#8E8AFF" stop-opacity="0"/></radialGradient></defs><path d="M0 0H${W}V${b + 60}C${W} ${b + 22} ${W - 28} ${b} ${W - 70} ${b}H70C28 ${b} 0 ${b - 22} 0 ${b - 60}Z" fill="url(#${g})"/><path d="M0 0H${W}V${b + 60}C${W} ${b + 22} ${W - 28} ${b} ${W - 70} ${b}H70C28 ${b} 0 ${b - 22} 0 ${b - 60}Z" fill="url(#${gl})"/></svg>`;
+  }
+  function drawWave(sel, blockSel, pad) {
+    const w = $(sel), blk = $(blockSel); if (!w || !blk) return;
+    const W = w.parentElement.clientWidth || 368;
+    w.innerHTML = waveSVG(W, blk.offsetTop + blk.offsetHeight + pad);
+  }
 
   // ---------- welcome: bubble field ----------
   const field = $('#field');
@@ -749,7 +851,7 @@ body{background:var(--page)}
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (S.cur === 'welcome') {
       const W = field.clientWidth, H = field.clientHeight;
-      const top = 330, bot = H - 350, speed = reduce ? 0 : 14;
+      const top = 330, bot = H - 372, speed = reduce ? 0 : 14;
       let maxY = -1e9; for (const b of B) maxY = Math.max(maxY, b.y + b.h / 2);
       for (const b of B) {
         if (!b.drag) {
@@ -936,15 +1038,16 @@ body{background:var(--page)}
   }
   function renderDiscover() {
     $('#hiName').textContent = S.user.name;
-    $('#meBubble').innerHTML = `<div class="film" style="--a:#9A6A55"><span>${S.user.name[0]}</span></div>`;
+    $('#meBubble').innerHTML = `<div class="film" style="--a:var(--glow)"><span>${S.user.name[0]}</span></div>`;
     $('#meBubble').onclick = () => go('me');
     const liveIds = people.filter(id => C[id].live).sort((a, b) => (S.follow[b] ? 1 : 0) - (S.follow[a] ? 1 : 0));
     $('#liveRail').innerHTML = liveIds.map(id => `<button class="who" data-prof="${id}"><span class="b">${bubble(id, true)}</span>${C[id].name.split(' ')[0]}</button>`).join('') + `<button class="who" data-prof="theo"><span class="b">${bubble('theo')}</span>Theo</button>`;
     $('#heroCards').innerHTML = `
-      <div class="card">
+      <div class="card dark-zone">
         <div class="row"><span class="live-pill"><i></i>Live</span><span class="peeping"><b data-peep-n>${compact(peep)}</b> peeping</span><span style="flex:1"></span><span class="tiny">Villa Solstice</span></div>
         <div class="msgs" id="heroMsgs" style="margin-top:6px;min-height:150px;justify-content:flex-end;-webkit-mask:linear-gradient(180deg,transparent,#000 22%);mask:linear-gradient(180deg,transparent,#000 22%)"></div>
         <div class="title display">Season 4 reveal <em>without saying names</em></div>
+        <div class="heat" aria-label="Heat: on fire"><i></i></div><div class="tiny" style="text-align:right;margin-bottom:10px">On fire · 2.4K in the gallery</div>
         <div class="row"><span class="stack"><span class="b">${bubble('marisol')}</span><span class="b">${bubble('dex')}</span></span><span class="tiny" style="flex:1">Marisol × Dex</span><button class="pill light sm" data-peep>Peep in</button></div>
       </div>
       <div class="card" style="background:linear-gradient(160deg,rgba(195,155,190,.10),rgba(24,12,20,.55))">
@@ -958,6 +1061,7 @@ body{background:var(--page)}
         <div class="row"><span class="stack"><span class="b">${bubble('jules')}</span><span class="b">${bubble('kiki')}</span><span class="b">${bubble('dex')}</span></span><span style="flex:1"></span><button class="pill glass sm" data-peep>Listen in</button></div>
       </div>`;
     renderHero();
+    requestAnimationFrame(() => drawWave('#discWave', '#discDark', 30));
     const up = [['Fri', '8:00 PM', 'Glasshouse drop countdown', ['priya', 'marisol'], 31800, 'g'], ['Sat', '7:30 PM', 'Kitchen confessions: the worst dinner party ever hosted', ['theo', 'jules'], 9400, 'k'], ['Dec 2', '9:00 PM', 'Season 4 premiere watch-along', ['marisol', 'dex', 'kiki'], 88200, 's']];
     $('#upcoming').innerHTML = up.map(([d, t, title, who, n, k]) => `<div class="list-row"><span class="date"><span><b>${d}</b>${t}</span></span><div style="flex:1;min-width:0"><div style="font-weight:700;line-height:1.25">${title}</div><span class="tiny">${who.map(w => C[w].name.split(' ')[0]).join(' × ')} · ${compact(n + (S.remind[k] ? 1 : 0))} waiting</span></div><button class="icon-btn ${S.remind[k] ? 'on' : ''}" data-remind="${k}" aria-pressed="${!!S.remind[k]}" aria-label="Remind me">${icon('bell')}</button></div>`).join('');
     $$('[data-remind]').forEach(b => b.onclick = () => { const k = b.dataset.remind; S.remind[k] = !S.remind[k]; toast(S.remind[k] ? 'We’ll knock when it starts' : 'Reminder off'); renderDiscover(); });
@@ -968,6 +1072,8 @@ body{background:var(--page)}
   function renderProfile() {
     const id = S.profile, c = C[id];
     $('#profileBody').innerHTML = `
+      <div class="wave-bg" id="profWave"></div>
+      <div class="dark-zone" id="profDark" style="position:relative">
       <div class="topbar"><button class="icon-btn" data-back2 aria-label="Back">${icon('back', 2)}</button></div>
       <div class="center">
         <div class="hero-av">${bubble(id, true)}</div>
@@ -978,8 +1084,10 @@ body{background:var(--page)}
         <div class="stats"><div><b>${compact(c.followers + (S.follow[id] ? 1 : 0))}</b><span>followers</span></div><div><b>${c.chats}</b><span>chats</span></div><div><b>${compact(Math.round(c.followers * .11))}</b><span>avg. peeping</span></div></div>
         <div class="actions"><button class="pill ${S.follow[id] ? 'glass' : 'light'} sm" style="min-width:150px" data-follow="${id}">${S.follow[id] ? 'Following' : 'Follow'}</button><button class="icon-btn ${S.notify[id] ? 'on' : ''}" data-notify="${id}" aria-pressed="${!!S.notify[id]}" aria-label="Notify me">${icon('bell')}</button></div>
       </div>
-      ${c.live ? `<div class="section-h"><h4 class="display">Live <em>right now</em></h4></div><div class="card"><div class="row"><span class="live-pill"><i></i>Live</span><span class="peeping"><b>${compact(peep)}</b> peeping</span></div><div class="title display" style="font-size:26px">${id === 'priya' || id === 'kiki' ? 'Glasshouse launch: <em>who’s bringing what</em>' : id === 'jules' ? 'After Hours: <em>the reunion that never aired</em>' : 'Season 4 reveal <em>without saying names</em>'}</div><button class="pill light sm" data-peep>Peep in</button></div>` : `<div class="card" style="margin-top:24px"><div class="muted">Not live right now. Turn on alerts and we’ll knock when ${c.name.split(' ')[0]} starts a chat.</div></div>`}`;
+      </div>
+      ${c.live ? `<div class="section-h" style="margin-top:44px"><h4 class="display">Live <em>right now</em></h4></div><div class="card"><div class="row"><span class="live-pill"><i></i>Live</span><span class="peeping"><b>${compact(peep)}</b> peeping</span></div><div class="title display" style="font-size:26px">${id === 'priya' || id === 'kiki' ? 'Glasshouse launch: <em>who’s bringing what</em>' : id === 'jules' ? 'After Hours: <em>the reunion that never aired</em>' : 'Season 4 reveal <em>without saying names</em>'}</div><button class="pill light sm" data-peep>Peep in</button></div>` : `<div class="card" style="margin-top:24px"><div class="muted">Not live right now. Turn on alerts and we’ll knock when ${c.name.split(' ')[0]} starts a chat.</div></div>`}`;
     $('[data-back2]').onclick = back;
+    requestAnimationFrame(() => drawWave('#profWave', '#profDark', 30));
     $('[data-notify]').onclick = () => { S.notify[id] = !S.notify[id]; toast(S.notify[id] ? 'Alerts on' : 'Alerts off'); renderProfile(); };
   }
 
@@ -1005,7 +1113,7 @@ body{background:var(--page)}
   function renderMe() {
     $('#meBody').innerHTML = `
       <div class="center" style="margin-top:20px">
-        <div class="hero-av" style="width:120px;height:120px"><div class="film" style="--a:#9A6A55"><span>${S.user.name[0]}</span></div></div>
+        <div class="hero-av" style="width:120px;height:120px"><div class="film" style="--a:var(--glow)"><span>${S.user.name[0]}</span></div></div>
         <h2 class="display" style="font-size:44px;margin:16px 0 2px">${S.user.name}</h2>
         <div class="tiny">@${S.user.handle} · in the gallery since today</div>
       </div>
@@ -1038,7 +1146,23 @@ body{background:var(--page)}
     } catch { }
   })();
 
+  // ---------- glossy category tiles ----------
+  const GLOSS = {
+    reality: '<svg viewBox="0 0 48 48"><defs><linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FE6F7"/><stop offset="1" stop-color="#4B47E0"/></linearGradient></defs><path d="M24 22l18 9-18 9-18-9z" fill="#4B47E0" opacity=".55"/><path d="M24 15l18 9-18 9-18-9z" fill="url(#t1)" opacity=".8"/><path d="M24 8l18 9-18 9-18-9z" fill="url(#t1)"/><path d="M24 10l13 6.5-13 6.5" fill="#fff" opacity=".25"/></svg>',
+    creators: '<svg viewBox="0 0 48 48"><circle cx="18" cy="19" r="11" fill="#FF4FA3" opacity=".9"/><circle cx="30" cy="19" r="11" fill="#3FC8FF" opacity=".85"/><circle cx="24" cy="30" r="11" fill="#FFD24A" opacity=".85"/><ellipse cx="17" cy="14" rx="5" ry="3" fill="#fff" opacity=".45"/></svg>',
+    audio: '<svg viewBox="0 0 48 48"><defs><linearGradient id="t3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF5FA2"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient></defs><g fill="url(#t3)">' + [[6, 8], [11, 18], [16, 28], [21, 14], [26, 34], [31, 20], [36, 26], [41, 10]].map(([x, h]) => `<rect x="${x - 1.8}" y="${24 - h / 2}" width="3.6" height="${h}" rx="1.8"/>`).join('') + '</g></svg>',
+    replays: '<svg viewBox="0 0 48 48"><defs><linearGradient id="t4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D9AFF"/><stop offset="1" stop-color="#4B3FD8"/></linearGradient></defs><rect x="6" y="9" width="36" height="30" rx="10" fill="url(#t4)"/><path d="M21 17.5v13l11-6.5z" fill="#fff"/><path d="M10 13h22" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg>',
+    polls: '<svg viewBox="0 0 48 48"><defs><linearGradient id="t5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DE3FF"/><stop offset="1" stop-color="#4C55E6"/></linearGradient><linearGradient id="t5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FC8"/><stop offset="1" stop-color="#9B5CF5"/></linearGradient></defs><rect x="8" y="22" width="8" height="18" rx="3" fill="url(#t5)"/><rect x="20" y="10" width="8" height="30" rx="3" fill="url(#t5b)"/><rect x="32" y="17" width="8" height="23" rx="3" fill="url(#t5)" opacity=".85"/></svg>',
+    drops: '<svg viewBox="0 0 48 48"><defs><linearGradient id="t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB86B"/><stop offset=".5" stop-color="#FF5F9E"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M14 8h20l8 11-18 21L6 19z" fill="url(#t6)"/><path d="M6 19h36M14 8l10 32M34 8L24 40M14 8l-1 11M34 8l1 11" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" fill="none"/></svg>',
+  };
+  const TILES = [['reality', 'Reality', '12 live'], ['creators', 'Creators', '8 live'], ['audio', 'Audio rooms', '5 open'], ['replays', 'Replays', '310 saved'], ['polls', 'Polls', 'voting now'], ['drops', 'Drops', 'Fri 8 PM']];
+  $('#tiles').innerHTML = TILES.map(([k, l, sub]) => `<button class="tile" data-tile="${l}"><span class="sq">${GLOSS[k]}</span><b>${l}</b><small>${sub}</small></button>`).join('');
+  $$('#tiles .tile').forEach(t => t.onclick = () => toast(`Browsing ${t.dataset.tile.toLowerCase()}`));
+  $('#fab').onclick = () => { const r = $('#fab').getBoundingClientRect(), h = $('#host').getBoundingClientRect(); go('live', { iris: true, ox: ((r.left + r.width / 2 - h.left) / h.width * 100) + '%', oy: ((r.top + r.height / 2 - h.top) / h.height * 100) + '%' }); };
+  function drawWelcomeWave() { const W = $('#s-welcome').clientWidth || 368, H = $('#s-welcome').clientHeight || 822; $('#welWave').innerHTML = waveSVG(W, H - 290); }
+
   // ---------- boot ----------
+  drawWelcomeWave(); addEventListener('resize', drawWelcomeWave); $('#host').dataset.top = 'dark';
   seedBubbles(); stack(); requestAnimationFrame(tick);
   renderCast(); renderLive(); renderGallery(); renderDiscover();
   setTimeout(step, 1500);
